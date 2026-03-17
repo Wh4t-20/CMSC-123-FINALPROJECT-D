@@ -1,3 +1,4 @@
+#pragma once 
 #include <cstddef>
 
 template <typename T>
@@ -10,6 +11,6 @@ struct List
 	virtual T get(const size_t i) const = 0;
 
 	virtual T set(const size_t i, const T& x) = 0;
-    
+
 	virtual size_t size() const = 0;
 };
