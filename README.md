@@ -23,6 +23,22 @@ This project is a **from-scratch implementation of fundamental data structures i
 It focuses on understanding how structures work internally using raw arrays, pointers, and custom logic.
 
 ---
+ 
+## 📦 Data Structures
+
+| 🧩 Structure | ⚙️ Implementation | 📁 File |
+|-------------|------------------|--------|
+| **Stack** | Array Stack | `src/Stack.h` |
+| **Queue** | Singly Linked List | `src/SLList.h` |
+| **Deque / List** | Array Deque | `src/Deque.h` |
+| **List** | Doubly Linked List | `src/DLList.h` |
+| **Priority Queue** | Meldable Heap | `src/MeldableHeap.h` |
+| **Sorted Set** | Skip List | `src/SkipList.h` |
+| **Sorted Set** | Red-Black Tree | `src/RedBlackTrees.h` |
+| **Unsorted Set** | Chained Hash Table | `src/ChainedHashTable.h` |
+| **Graph** | Adjacency Matrix | `src/AdjacencyMatrix.h` |
+ 
+---
 
 ## 📑 Implementations
 
@@ -51,6 +67,7 @@ It focuses on understanding how structures work internally using raw arrays, poi
 | **Chained Hash Table** | Collision handling via separate chaining |
 
 ---
+
 ## 📊 Complexity Analysis
 
 | Structure | Key Operations | Complexity |
