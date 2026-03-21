@@ -1,6 +1,5 @@
 #pragma once
 
-
 template <typename T>
 class Stack {
 public:
@@ -8,7 +7,5 @@ public:
     virtual void push(T x) = 0;
     virtual T pop() = 0;
     virtual int size() = 0;
-    virtual isEmpty() = 0;
-
+    virtual bool isEmpty() = 0;
 };
-
