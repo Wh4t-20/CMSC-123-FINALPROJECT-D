@@ -11,9 +11,16 @@
 ---
 
 ### 🔗 Quick Navigation
-[Implementations](#-implementations) • [Usage](#-usage) • [Complexity](#-complexity-analysis) • [Contributors](#-contributors)
+[About](#-about) • [Implementations](#-implementations) • [Usage](#-usage) • [Complexity](#-complexity-analysis) • [Contributors](#-contributors)
 
 </div>
+
+---
+
+## 📖 About
+
+This project is a **from-scratch implementation of fundamental data structures in C++**, built without relying on STL containers.  
+It focuses on understanding how structures work internally using raw arrays, pointers, and custom logic.
 
 ---
 
@@ -44,6 +51,17 @@
 | **Chained Hash Table** | Collision handling via separate chaining |
 
 ---
+## 📊 Complexity Analysis
+
+| Structure | Key Operations | Complexity |
+|----------|--------------|------------|
+| Stack | Push / Pop | O(1) |
+| Deque | Insert / Remove | O(1) amortized |
+| Linked List | Access | O(n) |
+| Red-Black Tree | Search / Insert | O(log n) |
+| Hash Table | Access | O(1) average |
+
+---
 
 <div align="center">
 
@@ -57,9 +75,12 @@
 
 ---
 
-### ✨ Acknowledgment
+## 🙏 Acknowledgment
+
+This project was developed as part of the **CMSC 123: Data Structures and Algorithms** course.
+
 Special thanks to the faculty of the  
 **University of the Philippines Cebu**  
-for their guidance in Data Structures and Algorithms.
+for their guidance, support, and instruction throughout the course.
 
 </div>
