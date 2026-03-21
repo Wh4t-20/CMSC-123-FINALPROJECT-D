@@ -1,4 +1,4 @@
-#include "stack.h"
+#include "../Include/stack.h"
 #include <algorithm>
 
 template <typename T>
