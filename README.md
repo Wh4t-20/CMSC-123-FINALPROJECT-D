@@ -144,10 +144,6 @@ It focuses on understanding how structures work internally using raw arrays, poi
 | `hasEdge(u, v)` | O(1) |
 | `addEdge(u, v)` | O(1) |
 | `removeEdge(u, v)` | O(1) |
-| `addVertex()` | O(n) |
-| `removeVertex(v)` | O(n²) |
-| `neighbours(u)` | O(n) |
-| `inDegree(v)` / `outDegree(v)` | O(n) |
 
 ---
  
@@ -156,7 +152,7 @@ It focuses on understanding how structures work internally using raw arrays, poi
 Benchmarks measure the time taken for large-scale operations on each data structure. Results are in milliseconds. To run benchmarks yourself:
  
 ```bash
-g++ benchmark.cpp -o bench && ./bench
+g++ benchmark.cpp -o <implementation name> && ./<implementation exe>
 ```
  
 | Structure | Operation | Count | Time (ms) |
@@ -164,7 +160,12 @@ g++ benchmark.cpp -o bench && ./bench
 | ArrayStack | Push + Pop | 100,000 | 4.1793 |
 | ArrayDeque | AddLast + RemoveFirst | 100,000 | 5.7922 |
 | SLListQueue | Enqueue + Dequeue | 100,000 | 11.6899 |
-| ChainedHashTable | Insert | 100,000 | 145.6715 |
+| ChainedHashTable | Insert | 1,000,000 | 190 |
+| ChainedHashTable | Search | 1,000,000 | 40 |
+| ChainedHashTable | Delete | 1,000,000 | 40 |
+| adjacentMatrix | addEdge | 1,000,000 | 59.50 |
+| adjacentMatrix | removeEdge | 1,000,000 | 36.85 |
+| adjacentMatrix | checkEdge | 1,000,000 | 37.17 |
 | DLList | Head Add + Head Remove | 10,000 | 1.1600 |
 | SkipList | Insert | 10,000 | 11.1054 |
 | MeldableHeap | Add + Remove | 10,000 | 13.2600 |
