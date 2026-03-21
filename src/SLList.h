@@ -1,7 +1,7 @@
 #pragma once
 
 #include <iostream>
-#include "list.h"
+#include "../Include/list.h"
 
 template <typename T>
 class SLList {
@@ -21,6 +21,7 @@ public:
 
     ~SLList() {
         while (head != nullptr) {
+            T x = head->x;
             Node* tmp = head;
             head = head->next;
             delete tmp;
