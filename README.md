@@ -24,7 +24,7 @@
 |----------|------------|
 | **Singly Linked List (SLList)** | Efficient head insertions and sequential traversal |
 | **Doubly Linked List (DLList)** | Bi-directional traversal with tail optimization |
-| **Array Stack** | LIFO structure using dynamic array |
+| **Array Stack** | FILO structure using dynamic array |
 | **Array Deque** | Circular array with amortized **O(1)** front/back operations |
 
 ---
