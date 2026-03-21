@@ -1,4 +1,5 @@
-#include "deque.h"
+#pragma once
+#include "../Include/deque.h"
 #include <algorithm>
 
 template <typename T>
@@ -10,13 +11,16 @@ private:
     int capacity;
 
     void resize() {
-        T *b = new T[std::max(1, 2 * (int)n)];
-        for (int k = 0; k < (int)n; k++) {
-            b[k] = a[(j + k) % capacity];
+        int oldCapacity = capacity;
+        capacity = std::max(1, 2 * n);
+        T *b = new T[capacity];
+        
+        for (int k = 0; k < n; k++) {
+            b[k] = a[(j + k) % oldCapacity];
         }
+        
         delete[] a;
         a = b;
-        capacity = std::max(1, 2 * (int)n);
         j = 0;
     }
 
@@ -25,7 +29,9 @@ public:
         a = new T[capacity];
     }
 
-    ~MyArrayDeque() { delete[] a; }
+    ~MyArrayDeque() { 
+        delete[] a; 
+    }
 
     void addFirst(const T& x) override {
         if (n + 1 > capacity) resize();
@@ -41,31 +47,49 @@ public:
     }
 
     T removeFirst() override {
+        if (n == 0) return T();
         T x = a[j];
         j = (j + 1) % capacity;
         n--;
-        if (capacity >= 3 * n) resize();
+        if (capacity >= 3 * n && capacity > 1) resize();
         return x;
     }
 
     T removeLast() override {
+        if (n == 0) return T();
         T x = a[(j + n - 1) % capacity];
         n--;
-        if (capacity >= 3 * n) resize();
+        if (capacity >= 3 * n && capacity > 1) resize();
         return x;
     }
 
-    const T peekFirst() const override { return a[j]; }
+    const T peekFirst() const override { 
+        return (n > 0) ? a[j] : T(); 
+    }
 
-    const T peekLast() const override { return a[(j + n - 1) % capacity]; }
+    const T peekLast() const override { 
+        return (n > 0) ? a[(j + n - 1) % capacity] : T(); 
+    }
 
     bool isEmpty() const override { return n == 0; }
+
+    // NEW: Implementation of the contains method
+    bool contains(const T& x) const override {
+        for (int k = 0; k < n; k++) {
+            if (a[(j + k) % capacity] == x) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     size_t size() const override { return (size_t)n; }
 
     void clear() override {
+        delete[] a;
         n = 0;
         j = 0;
-        resize();
+        capacity = 1;
+        a = new T[capacity];
     }
 };
