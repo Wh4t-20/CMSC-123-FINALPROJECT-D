@@ -12,5 +12,7 @@ struct Graph
 
     virtual bool checkEdge(const size_t i, const size_t j) const = 0; 
 
-
+    virtual std::unique_ptr<List<T>> outEdges(size_t i) = 0;
+    
+    virtual std::unique_ptr<List<T>> inEdges(size_t i) = 0;
 };
