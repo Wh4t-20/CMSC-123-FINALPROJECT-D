@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include <functional>
 #include <random>    
-#include "../include/uset.h"
+#include "../Include/uset.h"
 
 template <typename T>
 class ChainedHashTable : public UnorderedSet<T> {
