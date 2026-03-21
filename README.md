@@ -70,14 +70,109 @@ It focuses on understanding how structures work internally using raw arrays, poi
 
 ## 📊 Complexity Analysis
 
-| Structure | Key Operations | Complexity |
-|----------|--------------|------------|
-| Stack | Push / Pop | O(1) |
-| Deque | Insert / Remove | O(1) amortized |
-| Linked List | Access | O(n) |
-| Red-Black Tree | Search / Insert | O(log n) |
-| Hash Table | Access | O(1) average |
+### ArrayDeque
+ 
+| Operation | Time Complexity |
+|---|---|
+| `get(i)` / `set(i, x)` | O(1) |
+| `addFirst(x)` / `addLast(x)` | O(1) amortized |
+| `removeFirst()` / `removeLast()` | O(1) amortized |
+| `add(i, x)` / `remove(i)` | O(1 + min(i, n−i)) |
+ 
+### MeldableHeap
+ 
+| Operation | Time Complexity |
+|---|---|
+| `add(x)` | O(log n) expected |
+| `remove()` | O(log n) expected |
+| `remove(Node* u)` | O(log n) expected |
+| `absorb(other)` | O(log n) expected |
+| `peek()` | O(1) |
+| `merge(h1, h2)` | O(log n) expected |
+ 
+### ArrayStack
+ 
+| Operation | Time Complexity |
+|---|---|
+| `push(x)` | O(1) amortized |
+| `pop()` | O(1) |
+| `peek()` | O(1) |
+ 
+### SLListQueue
+ 
+| Operation | Time Complexity |
+|---|---|
+| `enqueue(x)` | O(1) |
+| `dequeue()` | O(1) |
+| `front()` | O(1) |
+ 
+### DLList
+ 
+| Operation | Time Complexity |
+|---|---|
+| `get(i)` / `set(i, x)` | O(1 + min(i, n−i)) |
+| `add(i, x)` / `remove(i)` | O(1 + min(i, n−i)) |
+ 
+### SkipList
+ 
+| Operation | Time Complexity |
+|---|---|
+| `add(x)` | O(log n) expected |
+| `remove(x)` | O(log n) expected |
+| `contains(x)` | O(log n) expected |
+ 
+### RedBlackTree
+ 
+| Operation | Time Complexity |
+|---|---|
+| `insertValue(x)` | O(log n) |
+| `hasEdge(u, v)` | O(1) |
+| `neighbours(u)` | O(1) |
+ 
+### ChainedHashTable
+ 
+| Operation | Time Complexity |
+|---|---|
+| `add(x)` | O(1) expected |
+| `remove(x)` | O(1) expected |
+| `contains(x)` | O(1) expected |
+ 
+### AdjacencyMatrix
+ 
+| Operation | Time Complexity |
+|---|---|
+| `hasEdge(u, v)` | O(1) |
+| `addEdge(u, v)` | O(1) |
+| `removeEdge(u, v)` | O(1) |
+| `addVertex()` | O(n) |
+| `removeVertex(v)` | O(n²) |
+| `neighbours(u)` | O(n) |
+| `inDegree(v)` / `outDegree(v)` | O(n) |
 
+---
+ 
+## Benchmarks
+ 
+Benchmarks measure the time taken for large-scale operations on each data structure. Results are in milliseconds. To run benchmarks yourself:
+ 
+```bash
+g++ benchmark.cpp -o bench && ./bench
+```
+ 
+| Structure | Operation | Count | Time (ms) |
+|---|---|---|---|
+| ArrayStack | Push + Pop | 100,000 | 4.1793 |
+| ArrayDeque | AddLast + RemoveFirst | 100,000 | 5.7922 |
+| SLListQueue | Enqueue + Dequeue | 100,000 | 11.6899 |
+| ChainedHashTable | Insert | 100,000 | 145.6715 |
+| DLList | Head Add + Head Remove | 10,000 | 1.1600 |
+| SkipList | Insert | 10,000 | 11.1054 |
+| MeldableHeap | Add + Remove | 10,000 | 13.2600 |
+| RedBlackTree | Balanced Insert | 10,000 | 3.4716 |
+| AdjacencyMatrix | AddEdge | 1,000 | 0.0792 |
+ 
+> Benchmarks will be updated once all implementations are finalized.
+ 
 ---
 
 <div align="center">
@@ -96,8 +191,8 @@ It focuses on understanding how structures work internally using raw arrays, poi
 
 This project was developed as part of the **CMSC 123: Data Structures and Algorithms** course.
 
-Special thanks to the faculty of the  
-**University of the Philippines Cebu**  
-for their guidance, support, and instruction throughout the course.
+Special thanks to **Sir Eli Tan**, our instructor, for his guidance and support throughout the course.
 
+**University of the Philippines Cebu**  
+for providing the academic foundation and environment that made this project possible.
 </div>
