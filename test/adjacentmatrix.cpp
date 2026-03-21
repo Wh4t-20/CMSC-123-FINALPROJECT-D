@@ -1,89 +1,65 @@
 #include <iostream>
 #include <cassert>
 #include <stdexcept>
+#include <iomanip>
 #include "../src/adjacentmatrix.h" 
 #include <chrono> 
 
 using namespace std::chrono;
 using namespace std;
 
-void test_function()
+double total_add_time = 0;
+double total_remove_time = 0;
+
+void test_function_silent()
 {
-    std::cout << "Test " << std::endl;
-    
     adjacencyMatrix<int> graph(10); 
 
-    std::cout << "Testing addEdge and checkEdge functions" << std::endl;
-    std::cout << "Add edge (0,1)" << std::endl;
+    auto start_add = high_resolution_clock::now();
     graph.addEdge(0, 1);
-    std::cout << "Add edge (0,4)" << std::endl;
     graph.addEdge(0, 4);
-    std::cout << "Add edge (3,2)" << std::endl;
     graph.addEdge(3, 2);
+    auto stop_add = high_resolution_clock::now();
+    total_add_time += duration<double>(stop_add - start_add).count();
 
-    graph.display();
-
-    std::cout << "Check if edge (0, 1) exists: " << graph.checkEdge(0, 1) << std::endl;
-    std::cout << "Check if edge (0, 4) exists: " << graph.checkEdge(0, 4) << std::endl;
-    std::cout << "Check if edge (3, 2) exists: " << graph.checkEdge(3, 2) << std::endl;
-    std::cout << "Check if edge (1, 0) exists: " << graph.checkEdge(1, 0) << std::endl;
-
-    std::cout << "Test test" << std::endl;
-    std::cout << "Removing edge (0, 1)" << std::endl;
+    auto start_remove = high_resolution_clock::now();
     graph.removeEdge(0, 1);
-    std::cout << "Check if edge (0, 1) exists: " << graph.checkEdge(0, 1) << std::endl;
-
+    auto stop_remove = high_resolution_clock::now();
+    total_remove_time += duration<double>(stop_remove - start_remove).count();
 
     auto out0 = graph.outEdges(0);
-    std::cout << "Connections of index 0: ";
-    for (size_t i = 0; i < out0->size(); i++)
-    {
-        std::cout << out0->get(i) << " ";
-    }
-    std::cout << std::endl;
-
     auto in2 = graph.inEdges(2);
-    std::cout << "Connections towards index 2: ";
-    for (size_t i = 0; i < in2->size(); i++)
-    {
-        std::cout << in2->get(i) << " ";
-    }
-    std::cout << std::endl;
-
     auto in0 = graph.inEdges(0);
-    std::cout << "Connections towards index 0: ";
-    for (size_t i = 0; i < in0->size(); i++)
-    {
-        std::cout << in0->get(i) << " ";
-    }
-    std::cout << std::endl;
-
 }
 
 int main()
 {
-    const int num_runs = 100;
+    const int num_runs = 1000000; 
     double total_duration = 0.0;
 
-    std::cout << "Total iterations: " << num_runs << "\n" << std::endl;
+    cout << "Benchmark with " << num_runs << " Iterations" << endl;
 
- 
+    auto total_start = high_resolution_clock::now();
+
     for (int i = 0; i < num_runs; ++i) 
     {
-        auto start = high_resolution_clock::now();
-            
-        test_function();
-            
-        auto stop = high_resolution_clock::now();
-        duration<double> run_duration = stop - start;
-        total_duration += run_duration.count();
-            
+        test_function_silent();
     }
 
-    double average_duration = total_duration / num_runs;
+    auto total_stop = high_resolution_clock::now();
+    total_duration = duration<double>(total_stop - total_start).count();
 
-    std::cout << "Total execution time: " << total_duration << " seconds" << std::endl;
-    std::cout << "Average execution time: " << average_duration << " seconds" << std::endl;
+    cout << fixed << setprecision(10);
+    cout << "========================================" << endl;
+    cout << "PERFORMANCE SUMMARY" << endl;
+    cout << "========================================" << endl;
+    cout << "Total execution time:    " << total_duration << " s" << endl;
+    cout << "Average per iteration:   " << (total_duration / num_runs) << " s" << endl;
+    cout << "----------------------------------------" << endl;
+    
+    cout << "Avg time per addEdge:    " << (total_add_time / (num_runs * 3)) << " s" << endl;
+    cout << "Avg time per removeEdge: " << (total_remove_time / num_runs) << " s" << endl;
+    cout << "========================================" << endl;
 
     return 0;
 }
