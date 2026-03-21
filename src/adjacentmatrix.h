@@ -2,37 +2,23 @@
 #include "../Include/graph.h"
 #include <memory>
 #include <vector>
+#include <stdexcept> 
 #include "arraydeque.h"
 
 template <typename T> 
 class adjacencyMatrix : public Graph<T>
 {
     size_t nCount;
-    
     std::vector<bool> matrix;
 
     void checkBounds(size_t i, size_t j) const {
         if (i >= nCount || j >= nCount)
             throw std::out_of_range("Node out of bounds");
     }
-    public: 
 
-        adjacencyMatrix(size_t n) : nCount(n), matrix(n * n, false)
+public: 
+    adjacencyMatrix(size_t n) : nCount(n), matrix(n * n, false) 
     {
-        matrix = new bool *[nCount];
-        for (size_t i = 0; i < nCount; i++)
-        {
-            matrix[i] = new bool[nCount]();
-        }
-    }
-
-    ~adjacencyMatrix()
-    {
-        for (size_t i = 0; i < nCount; i++)
-        {
-            delete[] matrix[i];
-        }
-        delete[] matrix;
     }
 
     void addEdge(const size_t i, const size_t j) override
@@ -47,7 +33,7 @@ class adjacencyMatrix : public Graph<T>
         matrix[i * nCount + j] = false;    
     }
 
-    bool hasEdge(const size_t i, const size_t j) const override
+    bool checkEdge(const size_t i, const size_t j) const override
     {
         checkBounds(i, j);
         return matrix[i * nCount + j];
@@ -58,7 +44,7 @@ class adjacencyMatrix : public Graph<T>
         auto out = std::make_unique<ArrayDeque<T>>();
         for (size_t j = 0; j < nCount; j++)
             if (matrix[i * nCount + j])
-                out->add(out->size(), j);
+                out->add(out->size(), static_cast<T>(j));
         return out;
     }
  
@@ -67,7 +53,7 @@ class adjacencyMatrix : public Graph<T>
         auto in = std::make_unique<ArrayDeque<T>>();
         for (size_t j = 0; j < nCount; j++)
             if (matrix[j * nCount + i])
-                in->add(in->size(), j);
+                in->add(in->size(), static_cast<T>(j)); 
         return in;
     }
 
@@ -82,5 +68,4 @@ class adjacencyMatrix : public Graph<T>
             std::cout << '\n';
         }
     }
-
 };
