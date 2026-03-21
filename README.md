@@ -1,47 +1,65 @@
 <div align="center">
 
-# $\color{cyan}{\text{MINI LIBRARY OF DSA FOR C++}}$
+# 📚 Mini Library of DSA for C++
 
-![C++](https://img.shields.io/badge/Language-C%2B%2B-blue)
-![Status](https://img.shields.io/badge/Status-Building-orange)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+### *A curated collection of core Data Structures and Algorithms implemented from scratch*
+
+![C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
+![Status](https://img.shields.io/badge/Status-In%20Progress-orange?style=for-the-badge)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0)
 
 ---
-*A collection of Data Structures and Algorithms implemented from scratch in C++.*
----
+
+### 🔗 Quick Navigation
+[Implementations](#-implementations) • [Usage](#-usage) • [Complexity](#-complexity-analysis) • [Contributors](#-contributors)
+
 </div>
----
-## Table of Contents
 
 ---
----
+
 ## 📑 Implementations
-* [Linear Data Structures](#-linear-data-structures)
-    * [Singly Linked List (SLList)](#sllistcpp)
-    * [Doubly Linked List (DLList)](#dllistcpp)
-    * [Array Stack](#arraystackcpp)
-    * [Array Deque](#arraydequecpp)
-* [Trees & Graphs](#-trees--graphs)
-    * [Red-Black Trees](#redblacktreescpp)
-    * [Adjacency Matrix](#adjacencymatrixcpp)
-* [Search & Hashing](#-search--hashing)
-    * [Skip List](#skiplistcpp)
-    * [Chained Hash Table](#chainedhashtablecpp)
+
+### ⛓️ Linear Data Structures
+| Structure | Description |
+|----------|------------|
+| **Singly Linked List (SLList)** | Efficient head insertions and sequential traversal |
+| **Doubly Linked List (DLList)** | Bi-directional traversal with tail optimization |
+| **Array Stack** | LIFO structure using dynamic array |
+| **Array Deque** | Circular array with amortized **O(1)** front/back operations |
+
 ---
+
+### 🌳 Trees & Graphs
+| Structure | Description |
+|----------|------------|
+| **Red-Black Tree** | Self-balancing BST with guaranteed **O(log n)** operations |
+| **Adjacency Matrix** | Graph representation ideal for dense graphs |
+
+---
+
+### 🔍 Search & Hashing
+| Structure | Description |
+|----------|------------|
+| **Skip List** | Probabilistic alternative to balanced trees |
+| **Chained Hash Table** | Collision handling via separate chaining |
+
+---
+
 <div align="center">
 
-## $\color{cyan}{\text{ Contributors}}$
+## 👥 Contributors
 
-| Contributor | Implementation |
-| :--- | :--- | 
-| **[Carl Benedict Santillan]** | `Adjacent Matrix`, `Chained Hash Table` | 
-| **[Vince Antolihao]** | `Deque`, `Stack`, `Singly Linked List` | 
-| **[Kurt Pabalan]** | `Priority`, `List`, `Sorted Set` | 
+| Contributor | Contributions |
+|------------|--------------|
+| **Carl Benedict Santillan** | Adjacency Matrix, Chained Hash Table |
+| **Vince Antolihao** | Deque, Stack, Singly Linked List |
+| **Kurt Pabalan** | Priority Queue, List, Sorted Set |
 
 ---
 
-### ✨ Special Thanks
-To the faculty of the **University of the Philippines Cebu** for the guidance in Data Structures and Algorithms.
+### ✨ Acknowledgment
+Special thanks to the faculty of the  
+**University of the Philippines Cebu**  
+for their guidance in Data Structures and Algorithms.
 
-</div>
 </div>
